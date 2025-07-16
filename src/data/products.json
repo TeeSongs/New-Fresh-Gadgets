@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Earbuds",
+    "price": 190000,
+    "category": "accessories",
+    "img": "src/assets/Images/earpuds.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Smart Wristwatch",
+    "price": 3000,
+    "category": "accessories",
+    "img": "src/assets/Images/smartwhristwash.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Phone Charger",
+    "price": 1500,
+    "category": "accessories",
+    "img": "src/assets/Images/charger phone.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Phone Charger Pro",
+    "price": 17000,
+    "category": "accessories",
+    "img": "src/Assets/Images/charger.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Smartwatch",
+    "price": 14000,
+    "category": "accessories",
+    "img": "src/Assets/Images/man with smartwatch.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Powerbank",
+    "price": 20000,
+    "category": "accessories",
+    "img": "src/Assets/Images/powerbank.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Accessories Pack",
+    "price": 20000,
+    "category": "accessories",
+    "img": "src/Assets/Images/accesories.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Ultra Laptop",
+    "price": 250000,
+    "category": "laptops",
+    "img": "src/Assets/Images/hplap.jpg"
+  },
+  {
+    "id": 9,
+    "name": "HP Laptop",
+    "price": 280000,
+    "category": "laptops",
+    "img": "src/Assets/Images/delllap.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Dell Laptop",
+    "price": 278000,
+    "category": "laptops",
+    "img": "src/Assets/Images/dell laptop.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Dell Glass Laptop",
+    "price": 890000,
+    "category": "laptops",
+    "img": "src/Assets/Images/glasslap.jpg"
+  },
+  {
+    "id": 12,
+    "name": "White Dell Laptop",
+    "price": 890000,
+    "category": "laptops",
+    "img": "src/Assets/Images/hplap.jpg"
+  },
+  {
+    "id": 13,
+    "name": "iPhone 12 Boxed",
+    "price": 56000,
+    "category": "phones",
+    "img": "src/Assets/Images/fold samsung.jpg"
+  },
+  {
+    "id": 14,
+    "name": "iPhone 14",
+    "price": 500000,
+    "category": "phones",
+    "img": "src/Assets/Images/iphonef.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Smartphone X",
+    "price": 120000,
+    "category": "phones",
+    "img": "src/Assets/Images/phones.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Gaming Pad Pro",
+    "price": 7000,
+    "category": "gaming",
+    "img": "src/Assets/Images/gamimg.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Gaming Pad Hold",
+    "price": 4000,
+    "category": "gaming",
+    "img": "src/Assets/Images/gaming pad hold.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Gaming Pad Purple",
+    "price": 6000,
+    "category": "gaming",
+    "img": "src/Assets/Images/gaming pad purple.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Gaming Pad White",
+    "price": 2000,
+    "category": "gaming",
+    "img": "src/Assets/Images/gaming pad white.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Gaming Pad Yellow",
+    "price": 2000,
+    "category": "gaming",
+    "img": "src/Assets/Images/gaming pad yellow.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Double Gaming Pads",
+    "price": 6000,
+    "category": "gaming",
+    "img": "src/Assets/Images/double gaming pads.jpg"
+  }
+]

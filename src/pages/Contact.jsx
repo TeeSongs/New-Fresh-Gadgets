@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { toast } from 'react-toastify'; 
-import '../contact.min.css';
+import { toast } from 'react-toastify';
+import { motion } from 'framer-motion';
+
 
 const Contact = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleToggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
+  const handleToggleMenu = () => setMenuOpen(!menuOpen);
 
   const sendMessage = async (name, email, message) => {
     try {
@@ -17,11 +16,9 @@ const Contact = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
-
       if (!response.ok) throw new Error("Failed to send message");
-      toast.success(" Your message has been sent successfully!");
+      toast.success("✅ Your message has been sent successfully!");
     } catch (error) {
-      console.error(error);
       toast.error("❌ Failed to send message. Please try again.");
     }
   };
@@ -41,45 +38,81 @@ const Contact = () => {
     e.target.reset();
   };
 
+  // Motion variants
+  const container = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  };
+
   return (
     <>
-      <header className="navbar">
-        <Link to="/" className="logo">FreshTech</Link>
-        <button
-          id="menuToggle"
-          className="menu-toggle"
-          onClick={handleToggleMenu}
+      <main className="max-w-lg mx-auto p-6 text-center">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="visible"
+          className="space-y-4"
         >
-          &#9776;
-        </button>
-        <ul id="navLinks" className={`nav-links ${menuOpen ? 'show' : ''}`}>
-          <li><Link to="/products">Products</Link></li>
-          <li><Link to="/cart">Cart (<span id="cartCount">0</span>)</Link></li>
-          <li><Link to="/contact" className="active">Contact</Link></li>
-        </ul>
-      </header>
+          <motion.h2 variants={item} className="text-3xl font-bold text-gray-900">
+            Contact Us
+          </motion.h2>
+          <motion.p variants={item} className="text-gray-600">
+            We’d love to hear from you! Fill out the form and we’ll respond shortly.
+          </motion.p>
 
-      <main className="contact-page">
-        <h2>Contact Us</h2>
-        <p>We’d love to hear from you! Fill out the form and we’ll respond shortly.</p>
+          <motion.form
+            variants={container}
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-4 text-left"
+          >
+            <motion.label variants={item}>Name</motion.label>
+            <motion.input
+              variants={item}
+              type="text"
+              name="name"
+              placeholder="Your name"
+              className="p-3 border rounded-lg w-full"
+              required
+            />
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <label htmlFor="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required />
+            <motion.label variants={item}>Email</motion.label>
+            <motion.input
+              variants={item}
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              className="p-3 border rounded-lg w-full"
+              required
+            />
 
-          <label htmlFor="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <motion.label variants={item}>Message</motion.label>
+            <motion.textarea
+              variants={item}
+              name="message"
+              rows="6"
+              placeholder="Your message..."
+              className="p-3 border rounded-lg w-full"
+              required
+            />
 
-          <label htmlFor="message">Message</label>
-          <textarea id="message" name="message" rows="6" placeholder="Your message..." required></textarea>
-
-          <button type="submit" className="btn">Send Message</button>
-        </form>
+            <motion.button
+              variants={item}
+              type="submit"
+              className="bg-blue-700 text-white py-3 rounded-lg hover:bg-blue-800 transition"
+            >
+              Send Message
+            </motion.button>
+          </motion.form>
+        </motion.div>
       </main>
-
-      <footer>
-        <p>&copy; 2025 FreshTech. All rights reserved.</p>
-      </footer>
     </>
   );
 };

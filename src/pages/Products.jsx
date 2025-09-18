@@ -1,39 +1,28 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { Link } from 'react-router-dom';
-import logo from '../assets/Images/freenet.svg';
-import productsData from '../data/products.json';
-import { CartContext } from '../context/CartContext';
-import { toast } from 'react-toastify';
-import '../products.min.css';
+// src/pages/Products.jsx
+import React, { useState, useEffect, useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import { toast } from "react-toastify";
+import productsData from "../data/products.json";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [visibleCount, setVisibleCount] = useState(4);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-
-  const { addToCart, cartCount } = useContext(CartContext);
+  const { addToCart } = useContext(CartContext);
 
   useEffect(() => {
     setProducts(productsData);
   }, []);
 
-  const handleLoadMore = () => {
-    setVisibleCount(prevCount => prevCount + 4);
-  };
+  const handleLoadMore = () => setVisibleCount((prev) => prev + 4);
 
-  const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value);
-  };
-
-  const handleCategoryChange = (e) => {
-    setSelectedCategory(e.target.value);
-  };
-
+  const handleSearchChange = (e) => setSearchTerm(e.target.value);
+  const handleCategoryChange = (e) => setSelectedCategory(e.target.value);
   const handleClearFilters = () => {
-    setSearchTerm('');
-    setSelectedCategory('all');
+    setSearchTerm("");
+    setSelectedCategory("all");
   };
 
   const handleAddToCart = (product) => {
@@ -41,77 +30,88 @@ const Products = () => {
     toast.success(`${product.name} added to cart!`);
   };
 
-  const categories = [
-    'all',
-    ...new Set(productsData.map(product => product.category))
-  ];
+  const categories = ["all", ...new Set(productsData.map((p) => p.category))];
 
-  const filteredProducts = products.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    const matchesCategory =
+      selectedCategory === "all" || product.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 
   return (
-    <>
-      <header className="navbar">
-        <div className="brand">
-          <img src={logo} alt="Logo" />
-          <div className="logo">FreshTech</div>
-          <button className="menu-toggle" id="menuToggle">&#9776;</button>
-        </div>
-
-        <nav className="nav-links" id="navLinks">
-          <Link to="/">Home</Link>
-          <Link to="/products" className="active">Products</Link>
-          <Link to="/cart">
-            Cart (<span id="cartCount">{cartCount}</span>)
-          </Link>
-          <Link to="/contact">Contact</Link>
-        </nav>
-      </header>
-
-      <section className="filter-bar">
+    <div className="max-w-6xl mx-auto px-4">
+      {/* Filter Bar */}
+      <section className="flex flex-wrap justify-center gap-4 my-8">
         <input
           type="text"
-          placeholder="Search for products..."
+          placeholder="Search products..."
           value={searchTerm}
           onChange={handleSearchChange}
+          className="w-64 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
         />
-        <select value={selectedCategory} onChange={handleCategoryChange}>
+        <select
+          value={selectedCategory}
+          onChange={handleCategoryChange}
+          className="w-48 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        >
           {categories.map((cat) => (
             <option key={cat} value={cat}>
               {cat.charAt(0).toUpperCase() + cat.slice(1)}
             </option>
           ))}
         </select>
-        <button className="clear-btn" onClick={handleClearFilters}>
+        <button
+          onClick={handleClearFilters}
+          className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
+        >
           Clear Filters
         </button>
       </section>
 
-      <section className="products-page">
-        <h2 className="section-title">All Products</h2>
-        <div className="products-container">
-          {filteredProducts.slice(0, visibleCount).map((product) => (
-            <div className="product-card" key={product.id}>
-              <img src={product.img} alt={product.name} />
-              <h3>{product.name}</h3>
-              <p className="price">₦{product.price.toLocaleString()}</p>
-              <button
-                className="btn"
-                onClick={() => handleAddToCart(product)}
+      {/* Products List */}
+      <section>
+        <h2 className="text-2xl font-bold text-center mb-8">All Products</h2>
+
+        {filteredProducts.length === 0 ? (
+          <p className="text-center text-lg text-red-500 py-8">
+            No products found.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {filteredProducts.slice(0, visibleCount).map((product) => (
+              <div
+                key={product.id}
+                className="bg-white rounded-xl shadow-md p-4 flex flex-col items-center text-center hover:scale-105 hover:shadow-lg transition-transform duration-300"
               >
-                Add to Cart
-              </button>
-            </div>
-          ))}
-        </div>
+                <img
+                  src={product.img}
+                  alt={product.name}
+                  className="w-full h-40 object-contain mb-4 rounded-md"
+                />
+                <h3 className="text-lg font-medium text-gray-800 mb-1">
+                  {product.name}
+                </h3>
+                <p className="font-semibold text-gray-600 mb-3">
+                  ₦{product.price.toLocaleString()}
+                </p>
+                <button
+                  className="bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-900 transition"
+                  onClick={() => handleAddToCart(product)}
+                >
+                  Add to Cart
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
 
         {visibleCount < filteredProducts.length && (
-          <div className="load-more-container">
+          <div className="flex justify-center mt-8">
             <button
-              className=" load-more-btn"
+              className="px-6 py-3 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition"
               onClick={handleLoadMore}
             >
               Load More
@@ -119,7 +119,7 @@ const Products = () => {
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 };
 

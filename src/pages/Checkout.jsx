@@ -1,108 +1,110 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
-import "../checkout.min.css";
-import logo from "../assets/Images/freenet.svg";
+import { CartContext } from "../context/CartContext";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Checkout = () => {
-  const [cart, setCart] = useState([]);
-  const [total, setTotal] = useState(0);
+  const { cartItems, clearCart } = useContext(CartContext);
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
-    const storedCart = JSON.parse(localStorage.getItem("cart")) || [];
-    setCart(storedCart);
-
-    const calculatedTotal = storedCart.reduce(
+    const calculatedTotal = cartItems.reduce(
       (sum, item) => sum + item.price * (item.qty || 1),
       0
     );
     setTotal(calculatedTotal);
-  }, []);
+  }, [cartItems]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsConfirmed(true);
+    clearCart();
     localStorage.removeItem("cart");
   };
 
   return (
-    <>
-      <header className="navbar">
-        <div className="brand">
-          <img src={logo} alt="Logo" />
-          <div className="logo">FreshTech</div>
-        </div>
-        <button className="menu-toggle">&#9776;</button>
-        <nav className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/products">Products</Link>
-          <Link to="/cart">Cart</Link>
-        </nav>
-      </header>
+    <div className="max-w-3xl mx-auto p-8 my-8 bg-white rounded-lg shadow-md">
+      <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+        Checkout
+      </h2>
 
-      <main className="checkout-container">
-        <h2>Checkout</h2>
-
+      <AnimatePresence mode="wait">
         {!isConfirmed ? (
-          <>
-            <form onSubmit={handleSubmit}>
-              <div className="form-section">
-                <h3>Customer Info</h3>
-                <label htmlFor="name">Full Name</label>
-                <input type="text" id="name" name="name" required />
-                <label htmlFor="email">Email</label>
-                <input type="email" id="email" name="email" required />
-                <label htmlFor="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" required />
-              </div>
+          <motion.form
+            key="form"
+            onSubmit={handleSubmit}
+            className="space-y-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, x: -50 }}
+            transition={{ duration: 0.3 }}
+          >
+            {/* Order Summary */}
+            <div>
+              <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                Order Summary
+              </h3>
+              {cartItems.length === 0 ? (
+                <p className="text-gray-500">Your cart is empty.</p>
+              ) : (
+                <div className="space-y-2">
+                  {cartItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex justify-between border-b pb-2 text-gray-700"
+                    >
+                      <span>
+                        {item.name} × {item.qty || 1}
+                      </span>
+                      <span>
+                        ₦{(item.price * (item.qty || 1)).toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <p className="mt-4 text-lg font-bold text-gray-800">
+                Total: ₦{total.toLocaleString()}
+              </p>
+            </div>
 
-              <div className="form-section">
-                <h3>Shipping Address</h3>
-                <label htmlFor="address">Address</label>
-                <input type="text" id="address" name="address" required />
-                <label htmlFor="city">City</label>
-                <input type="text" id="city" name="city" required />
-                <label htmlFor="state">State</label>
-                <input type="text" id="state" name="state" required />
-              </div>
-
-              <div className="form-section">
-                <h3>Order Summary</h3>
-                {cart.length === 0 ? (
-                  <p>Your cart is empty.</p>
-                ) : (
-                  <div id="orderSummary">
-                    {cart.map((item) => {
-                      const subtotal = item.price * (item.qty || 1);
-                      return (
-                        <div className="checkout-item" key={item.id}>
-                          <p>
-                            <strong>{item.name}</strong> × {item.qty || 1}
-                          </p>
-                          <p>₦{subtotal.toLocaleString()}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-                <p>
-                  <strong>Total:</strong> ₦<span id="orderTotal">{total.toLocaleString()}</span>
-                </p>
-              </div>
-
-              <button type="submit" className="btn" disabled={cart.length === 0}>
-                Place Order
-              </button>
-            </form>
-          </>
+            {/* Place Order Button */}
+            <button
+              type="submit"
+              disabled={cartItems.length === 0}
+              className={`w-full py-3 rounded-md text-white font-semibold transition ${
+                cartItems.length === 0
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-blue-700 hover:bg-blue-600"
+              }`}
+            >
+              Place Order
+            </button>
+          </motion.form>
         ) : (
-          <div id="confirmation">
-            <h3>🎉 Order Confirmed!</h3>
-            <p>Thank you for shopping with FreshTech.</p>
-          </div>
+          <motion.div
+            key="confirmation"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+            className="text-center space-y-4"
+          >
+            <h3 className="text-xl font-semibold text-green-600">
+              🎉 Order Confirmed!
+            </h3>
+            <p className="text-gray-700">Thank you for shopping with FreshTech.</p>
+            <Link
+              to="/"
+              className="inline-block mt-4 bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+            >
+              Back to Home
+            </Link>
+          </motion.div>
         )}
-      </main>
-    </>
+      </AnimatePresence>
+    </div>
   );
 };
 

@@ -19,9 +19,9 @@ const Hero = () => {
         </p>
         <Link
           to="/products"
-          className="inline-block bg-blue-700 text-white px-6 py-3 rounded-md font-semibold 
-                     shadow-md transition transform hover:bg-blue-800 hover:-translate-y-1 hover:shadow-lg"
+          className="inline-block bg-blue-700 text-white px-6 py-3 rounded-md font-semibold  shadow-md transition transform hover:bg-blue-800 hover:-translate-y-1 hover:shadow-lg"
         >
+          
           Shop Now
         </Link>
       </div>
